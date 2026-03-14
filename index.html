@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genna Cleaning Solutions — Manchester</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --mint: #b8f0d8;
+    --deep: #0d1f1a;
+    --mid: #1a3329;
+    --accent: #3ddc84;
+    --white: #f5faf7;
+    --muted: #7aad93;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(13,31,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,240,216,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--mint);
+    letter-spacing: 0.02em;
+  }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--deep);
+    font-weight: 500;
+    font-size: 0.85rem;
+    padding: 0.55rem 1.3rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 2.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(61,220,132,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(184,240,216,0.05) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(184,240,216,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(184,240,216,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; max-width: 700px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(61,220,132,0.1);
+    border: 1px solid rgba(61,220,132,0.25);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: block; }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 em { color: var(--mint); font-style: normal; }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--deep);
+    font-weight: 500;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-secondary {
+    border: 1px solid rgba(184,240,216,0.25);
+    color: var(--mint);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(184,240,216,0.05); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 4rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--mint);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+  /* SERVICES */
+  section { padding: 6rem 2.5rem; }
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 3rem;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+  }
+  .service-card {
+    background: var(--mid);
+    border: 1px solid rgba(184,240,216,0.08);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); border-color: rgba(61,220,132,0.2); }
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+  }
+  .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+  /* WHY US */
+  .why-section { background: var(--mid); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+  }
+  .why-item { }
+  .why-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: rgba(61,220,132,0.2);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .why-item h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--white); }
+  .why-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* CONTACT */
+  .contact-section { }
+  .contact-inner {
+    max-width: 600px;
+    background: var(--mid);
+    border: 1px solid rgba(184,240,216,0.1);
+    border-radius: 24px;
+    padding: 3rem;
+  }
+  .form-group { margin-bottom: 1.25rem; }
+  label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+  input, textarea, select {
+    width: 100%;
+    background: rgba(184,240,216,0.05);
+    border: 1px solid rgba(184,240,216,0.12);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 120px; }
+  select option { background: var(--mid); }
+  .submit-btn {
+    width: 100%;
+    background: var(--accent);
+    color: var(--deep);
+    border: none;
+    padding: 1rem;
+    border-radius: 100px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: opacity 0.2s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: rgba(0,0,0,0.3);
+    padding: 2rem 2.5rem;
+    border-top: 1px solid rgba(184,240,216,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--mint);
+    font-size: 1.1rem;
+  }
+  .footer-info { font-size: 0.8rem; color: var(--muted); }
+  .footer-contact { font-size: 0.85rem; color: var(--muted); text-align: right; }
+  .footer-contact a { color: var(--accent); text-decoration: none; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+    .contact-inner { padding: 2rem 1.5rem; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-contact { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Genna Cleaning Solutions</div>
+  <a href="#contact" class="nav-cta">Get a Free Quote</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> Trusted across Greater Manchester</div>
+    <h1>Professional Cleaning, <em>Done Right.</em></h1>
+    <p class="hero-sub">Commercial and domestic cleaning solutions for Manchester businesses and homes. Reliable, fully insured, and available 7 days a week.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="#services" class="btn-secondary">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8yr</div>
+        <div class="stat-label">Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Insured & Vetted</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <p class="section-label">What We Offer</p>
+  <h2>Services Built Around <em style="color:var(--mint);font-style:normal">Your Schedule</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>Commercial Cleaning</h3>
+      <p>Offices, retail spaces, and commercial properties kept spotless. Flexible scheduling including early morning and evening slots.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>Domestic Cleaning</h3>
+      <p>Regular home cleans tailored to your routine. Weekly, fortnightly or one-off deep cleans available across Greater Manchester.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <h3>Deep Cleaning</h3>
+      <p>End of tenancy, post-renovation or spring cleans. We get into every corner so you don't have to.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🪟</div>
+      <h3>Window Cleaning</h3>
+      <p>Internal and external window cleaning for homes and commercial premises. Streak-free results every time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why-section" id="about">
+  <p class="section-label">Why Choose Us</p>
+  <h2>Cleaning You Can <em style="color:var(--mint);font-style:normal">Count On</em></h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-number">01</div>
+      <h3>Fully Insured</h3>
+      <p>All staff are vetted, DBS checked and covered by full public liability insurance for your peace of mind.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-number">02</div>
+      <h3>Local to Manchester</h3>
+      <p>Based in Manchester and serving the surrounding areas. We know the area and we show up on time, every time.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-number">03</div>
+      <h3>Flexible Scheduling</h3>
+      <p>Morning, evening or weekend slots available. We work around you, not the other way around.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-number">04</div>
+      <h3>Satisfaction Guaranteed</h3>
+      <p>Not happy? We'll come back and fix it. No arguments, no hassle — that's our promise.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2>Request a <em style="color:var(--mint);font-style:normal">Free Quote</em></h2>
+  <div class="contact-inner">
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Jane Smith" required>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="07700 000000" required>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="jane@example.com" required>
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select required>
+          <option value="" disabled selected>Select a service</option>
+          <option>Commercial Cleaning</option>
+          <option>Domestic Cleaning</option>
+          <option>Deep Cleaning</option>
+          <option>Window Cleaning</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Any extra details? (optional)</label>
+        <textarea placeholder="Property size, frequency, anything else we should know..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send My Request →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Genna Cleaning Solutions</div>
+  <div class="footer-info">© 2025 Genna Cleaning Solutions. Manchester, UK.</div>
+  <div class="footer-contact">
+    <a href="tel:07700000000">07700 000000</a> · <a href="mailto:info@gennacleaning.co.uk">info@gennacleaning.co.uk</a>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit-btn');
+    btn.textContent = '✓ Request Sent — We\'ll be in touch shortly!';
+    btn.style.background = '#2a6644';
+    btn.style.color = '#b8f0d8';
+    btn.disabled = true;
+  }
+</script>
+
+</body>
+</html>
